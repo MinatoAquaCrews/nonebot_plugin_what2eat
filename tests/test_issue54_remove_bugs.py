@@ -8,7 +8,6 @@ import types
 from pathlib import Path
 from unittest.mock import MagicMock
 
-
 ROOT = Path(__file__).resolve().parents[1]
 PKG = ROOT / "nonebot_plugin_what2eat"
 
@@ -99,9 +98,9 @@ init_py.write_text(
 sys.path.insert(0, str(ROOT))
 
 try:
+    import nonebot_plugin_what2eat.data_source as data_source
     from nonebot_plugin_what2eat.data_source import EatingManager
     from nonebot_plugin_what2eat.utils import Meals
-    import nonebot_plugin_what2eat.data_source as data_source
 finally:
     init_py.write_text(_init_backup, encoding="utf-8")
     # Reload package marker so later imports see real __init__ if needed
