@@ -251,17 +251,20 @@ class EatingManager:
             Remove all the foods with the same image path
             Return whether other images removed
         '''
-        _flag: bool = False
-        for food in self._eating["basic_food"]:
-            if _deleted in food:
-                self._eating["basic_food"].remove(food)
-                _flag = True
+        basic_before = len(self._eating["basic_food"])
+        self._eating["basic_food"] = [
+            food for food in self._eating["basic_food"] if _deleted not in food
+        ]
+        _flag = len(self._eating["basic_food"]) != basic_before
 
         for gid in self._eating["group_food"]:
-            for food in self._eating["group_food"][gid]:
-                if _deleted in food:
-                    self._eating["group_food"][gid].remove(food)
-                    _flag = True
+            group_before = len(self._eating["group_food"][gid])
+            self._eating["group_food"][gid] = [
+                food for food in self._eating["group_food"][gid]
+                if _deleted not in food
+            ]
+            if len(self._eating["group_food"][gid]) != group_before:
+                _flag = True
 
         return _flag
 
@@ -379,7 +382,7 @@ class EatingManager:
         '''
         self._greetings = load_json(self._greetings_json)
 
-        if index > len(self._greetings[meal.value[0]]):
+        if index < 1 or index > len(self._greetings[meal.value[0]]):
             return MessageSegment.text("输入序号不合法")
         else:
             # Get the popped greeting to show

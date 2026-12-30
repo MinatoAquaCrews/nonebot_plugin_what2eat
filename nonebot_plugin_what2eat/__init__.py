@@ -206,6 +206,8 @@ def parse_index() -> None:
 
         if arg2int == 0:
             await matcher.finish("操作已取消")
+        elif arg2int < 0:
+            await matcher.reject_arg("index", "输入序号不合法")
         else:
             state["index"] = arg2int
 
